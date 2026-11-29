@@ -2,19 +2,57 @@
 # Symlink this repo's skills, hooks and CLAUDE.md into the folders agents read from.
 set -e
 cd "$(dirname "$0")"
-for dir in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
-  mkdir -p "$dir"
-  for skill in */; do
-    [ -f "$skill/SKILL.md" ] || continue
-    ln -sfn "$PWD/${skill%/}" "$dir/${skill%/}"
+repo="$PWD"
+
+if [ "$1" = "--fleet" ]; then
+  case "$(hostname -s)" in niils-m5-pro|Mac) me=mac;; niils-omarchy) me=omarchy;; dellburk) me=dellbox;; *) me=;; esac
+  git pull -q --ff-only || echo "warning: git pull failed on $me, installing local checkout"
+  "$repo/install.sh"
+  status=0
+  tmp=$(mktemp -d)
+  for h in mac omarchy dellbox; do
+    [ "$h" = "$me" ] && continue
+    ssh -o BatchMode=yes -o ConnectTimeout=5 "$h" \
+      'git -C "$HOME/skills" pull -q --ff-only && "$HOME/skills/install.sh"' \
+      >"$tmp/$h" 2>&1 &
+    echo "$! $h" >>"$tmp/pids"
   done
-done
+  while read -r pid h; do
+    if wait "$pid"; then echo "== $h: ok"; else echo "== $h: FAILED"; status=1; fi
+    sed 's/^/   /' "$tmp/$h"
+  done <"$tmp/pids"
+  rm -rf "$tmp"
+  exit $status
+fi
+
 link() {
+  mkdir -p "$(dirname "$2")"
   if [ -e "$2" ] && [ ! -L "$2" ]; then mv "$2" "$2.bak"; fi
   ln -sfn "$1" "$2"
 }
-link "$PWD/hooks" "$HOME/.claude/hooks"
-link "$PWD/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+
+for dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.gemini/config/skills"; do
+  mkdir -p "$dir"
+  for l in "$dir"/*; do
+    [ -L "$l" ] || continue
+    case "$(readlink "$l")" in "$repo"/*) [ -e "$l" ] || rm "$l";; esac
+  done
+  for skill in */; do
+    skill=${skill%/}
+    [ -f "$skill/SKILL.md" ] || continue
+    if [ -e "$dir/$skill" ] && [ ! -L "$dir/$skill" ]; then
+      echo "warning: $dir/$skill is not a symlink, skipping"
+      continue
+    fi
+    ln -sfn "$repo/$skill" "$dir/$skill"
+  done
+done
+
+link "$repo/hooks" "$HOME/.claude/hooks"
+link "$repo/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+link "$repo/CLAUDE.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
+link "$repo/CLAUDE.md" "$HOME/.gemini/GEMINI.md"
+
 python3 - "$HOME/.claude/settings.json" <<'EOF'
 import json, os, sys
 path = sys.argv[1]
