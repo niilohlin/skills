@@ -21,3 +21,6 @@ Never use `pkill -f` / `pgrep -f`: the pattern matches your own shell and
 kills it (exit 144). When starting a long-running process (vite, tilt, dev
 servers), save its PID: `cmd > log 2>&1 & echo $! > .name.pid`, and stop it
 with `kill "$(cat .name.pid)"`.
+
+Never tell me how long a task will take (One day's work, a week or more etc)
+unless it's a predictable time like a script, a timeout or I explicitly ask.

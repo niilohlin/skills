@@ -49,14 +49,14 @@ Instructions, as numbered steps with real commands.
 
 Confirm `~/.claude/skills/<name>` is a symlink to `~/skills/<name>`.
 
-## 4. Commit and push
+## 4. Commit, push and install on the fleet
 
 ```sh
-cd ~/skills
-git add <name>
-git commit -m "Add <name> skill"   # or "Update <name> skill"
-git push
+~/skills/install-fleet.sh "Add <name> skill"   # or "Update <name> skill"
 ```
+
+It commits everything in `~/skills`, pushes, and pulls and installs on every
+fleet machine. Report any machine it marks FAILED.
 
 Commit only the skill's folder. If the push is rejected, `git pull --rebase`
 and push again.
