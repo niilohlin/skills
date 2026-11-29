@@ -9,7 +9,7 @@ git clone git@github.com:niilohlin/skills.git ~/skills && ~/skills/install.sh
 ```
 
 Re-run `install.sh` after adding a skill. Updates are just `git pull` (symlinks).
-`./install-fleet.sh ["commit message"]` ships local edits to every machine: it
+`./install.sh --fleet ["commit message"]` ships local edits to every machine: it
 commits everything, pulls with rebase, pushes, installs here, then pulls and
 installs over ssh on the other fleet machines (`mac`, `omarchy`, `dellbox`, see
 `manage-fleet/SKILL.md`).
