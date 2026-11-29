@@ -49,9 +49,10 @@ for dir in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.gemini/config/s
 done
 
 link "$repo/hooks" "$HOME/.claude/hooks"
-link "$repo/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-link "$repo/CLAUDE.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
-link "$repo/CLAUDE.md" "$HOME/.gemini/GEMINI.md"
+link "$repo/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+link "$repo/AGENTS.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
+link "$repo/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+if [ "$(readlink "$HOME/.gemini/GEMINI.md")" = "$repo/CLAUDE.md" ]; then rm "$HOME/.gemini/GEMINI.md"; fi
 
 python3 - "$HOME/.claude/settings.json" <<'EOF'
 import json, os, sys
@@ -74,8 +75,12 @@ for e in stop:
 if not any(h.get("command") == strip for e in stop for h in e.get("hooks", [])):
     stop.append({"hooks": [{"type": "command", "command": strip}]})
     changed = True
+agents_md = settings.setdefault("pluginConfigs", {}).setdefault("cc-plugin-agents-md@builtin", {}).setdefault("options", {})
+if agents_md.get("instructionFiles") != "claude-md-and-agents-md":
+    agents_md["instructionFiles"] = "claude-md-and-agents-md"
+    changed = True
 if changed:
     json.dump(settings, open(path, "w"), indent=2)
-    print("Updated hooks in", path)
+    print("Updated", path)
 EOF
 echo "Installed: $(ls -d */ 2>/dev/null | tr -d / | tr '\n' ' ')"

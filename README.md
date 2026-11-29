@@ -15,11 +15,16 @@ over ssh on the other fleet machines (`mac`, `omarchy`, `dellbox`, see
 
 Each skill is linked into every harness, and links to skills that were removed are pruned:
 
-| Harness | Skills | Global instructions (`CLAUDE.md`) |
+| Harness | Skills | Global instructions (`AGENTS.md`) |
 |---|---|---|
 | Claude Code | `~/.claude/skills` | `~/.claude/CLAUDE.md` |
 | Codex | `~/.agents/skills` | `~/.codex/AGENTS.md` |
-| Antigravity (app and CLI) | `~/.gemini/config/skills` | `~/.gemini/GEMINI.md` |
+| Antigravity (app and CLI) | `~/.gemini/config/skills` | `~/.gemini/AGENTS.md` |
+
+Claude Code has no user-level `AGENTS.md`, so `~/.claude/CLAUDE.md` is a link to it.
+`install.sh` also sets Claude's Project instructions to `claude-md-and-agents-md`
+(`pluginConfigs` in `~/.claude/settings.json`), so a repo's `AGENTS.md` loads even
+when a `CLAUDE.md` sits above it.
 
 `install.sh` also links `hooks/` (the comment stripper, check it with
 `hooks/test-strip.sh`) into `~/.claude`. The hooks are Claude Code only. A SessionStart hook
