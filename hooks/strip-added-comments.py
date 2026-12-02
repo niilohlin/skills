@@ -95,6 +95,7 @@ _KEEP = [
     r"<reference\s",
     r"\bsourceMappingURL\b",
     r"\bcodegen\b|\bDO NOT EDIT\b|\bauto-?generated\b",
+    r"\bis the resolver for the \w+ field\b",
     r"\blanguage=\w+",
     r"\bcspell:|\bspell-checker:",
 ]
