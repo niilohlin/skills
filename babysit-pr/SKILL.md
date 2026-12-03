@@ -59,6 +59,9 @@ yourself.
    equivalent). Don't write your own sleep loops or re-run the status script by
    hand to poll. For CI, use your harness's PR-watch tool if it has one.
 
+If greptile hasn't started within 5 minutes you can prod it by commenting
+@greptile on the PR.
+
 ## Stop
 
 - **Done:** CI is all green, the score is 5/5 (or the bot approved with nothing
