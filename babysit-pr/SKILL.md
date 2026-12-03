@@ -11,6 +11,15 @@ Find the PR first: use the number or URL the user gave, or else the PR for the
 current branch (`gh pr view --json number,url,headRefName,baseRefName`).
 Check out its head branch before you change anything. If no PR exists, create one
 
+## Security hackdays label
+
+We're running a security hackathon. If the PR does security work (fixes a
+vulnerability, hardens auth, permissions, secrets, input validation, headers,
+dependencies with CVEs, adds security tests or tooling, ...), make sure it has
+the `security-hackdays` label: `gh pr edit <pr> --add-label security-hackdays`.
+If the repo doesn't have the label yet, create it first with
+`gh label create security-hackdays`. Do this once, before the loop.
+
 ## The loop
 
 Run every step on each pass, then wait for new CI or review activity and start again.
