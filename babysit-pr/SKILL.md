@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Used automatically after making a new PR.
+description: Use when opening a new PR, and automatically after making one.
 ---
 
 # Babysit PR
@@ -9,7 +9,38 @@ Keep looping over a PR until CI passes and an Greptile gives 5/5, if it approves
 
 Find the PR first: use the number or URL the user gave, or else the PR for the
 current branch (`gh pr view --json number,url,headRefName,baseRefName`).
-Check out its head branch before you change anything. If no PR exists, create one
+Check out its head branch before you change anything. If no PR exists, open it
+as below.
+
+## Opening the PR
+
+Don't wait for reviews before opening the PR. Start all three at once:
+
+1. Commit everything (including the comment-remover's changes) and push the
+   branch.
+2. **Astra review**: start it as the `astra-review` skill says.
+3. **Local Greptile review**: from the checkout, run as a background Bash task
+   and pass its ID to `t3_background_wait`:
+   ```sh
+   greptile review --agent --branch <default-branch> > "<scratchpad>/greptile-local.txt" 2>&1
+   ```
+   It reviews the commits between the merge base and `HEAD` as they are when
+   it starts, ignores uncommitted edits, and finishes in a few minutes. If
+   `greptile` is missing or `greptile whoami` says "Not signed in", skip this
+   review and say so in your report; don't try to sign in yourself.
+4. **The PR**: open it now (repo PR template, short description) while both
+   reviews run.
+
+When each review finishes, handle its findings the same way: fix every P0 and
+P1 (ask the user before dismissing one), use judgement on P2/P3, one commit per
+fix, then push. Then update the PR description (`gh pr edit --body-file`) with
+a "Pre-PR review" section that lists every finding from each reviewer:
+
+- **Fixed:** <finding> (<reviewer>) — <commit or one-line what changed>
+- **Dismissed:** <finding> (<reviewer>) — <one-line reason>
+
+If the local Greptile review failed or was skipped, say that in the section
+instead of leaving it out. Then go into the loop.
 
 ## The loop
 
