@@ -18,7 +18,7 @@ Don't wait for reviews before opening the PR. Start all three at once:
 
 1. Commit everything (including the comment-remover's changes) and push the
    branch.
-2. **Astra review**: start it as the `astra-review` skill says.
+2. **Sol review**: start it as the `sol-review` skill says.
 3. **Local Greptile review**: from the checkout, run as a background Bash task
    and pass its ID to `t3_background_wait`:
    ```sh

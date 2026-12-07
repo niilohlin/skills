@@ -1,9 +1,9 @@
 ---
-name: astra-review
-description: Use before opening or updating a PR, or when asked for an "Astra review" / "Astra reviewer" / pre-PR review.
+name: sol-review
+description: Use before opening or updating a PR, or when asked for a "Sol review" / "Sol reviewer" / pre-PR review.
 ---
 
-# Astra review
+# Sol review
 
 An independent read-only review of your committed change by a Codex model, run
 before the PR is opened.
@@ -25,11 +25,11 @@ review runs, and local `master` is often stale.
 
 Call `delegate_task` (load it with ToolSearch first) with:
 
-- `target`: `{ providerInstanceId: "codex", model: "gpt-6.2-astra", options: { reasoningEffort: "high" } }`
-- `role`: `"review"`, `title`: `"Astra review: <topic>"`
+- `target`: `{ providerInstanceId: "codex", model: "gpt-6.2-sol", options: { reasoningEffort: "high" } }`
+- `role`: `"review"`, `title`: `"Sol review: <topic>"`
 - `task`: the brief below
 
-Run `orchestrator_capabilities` first only if the call errors. If Astra is
+Run `orchestrator_capabilities` first only if the call errors. If Sol is
 unavailable (out of credits, provider error), use a fresh Claude reviewer (the
 `Agent` tool, general-purpose) with the same brief, and say so in your report.
 
