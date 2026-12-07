@@ -1,9 +1,9 @@
 ---
-name: perform-linear-task
-description: Do a Linear issue end to end - implement it, open the PR with the full-stop skill, move the issue to "In Review" and post the verification video or other proof as a comment on the issue. Use when the user says "perform linear task", "do this linear issue", "/perform-linear-task", or gives a Linear issue ID or URL (e.g. ENG-123, linear.app/...) and asks you to do it.
+name: perform-linear-issue
+description: Do a Linear issue end to end - implement it, open the PR with the full-stop skill, move the issue to "In Review" and post the verification video or other proof as a comment on the issue. Use when the user says "perform linear issue", "perform linear task", "do this linear issue", "/perform-linear-issue", or gives a Linear issue ID or URL (e.g. ENG-123, linear.app/...) and asks you to do it.
 ---
 
-# Perform Linear task
+# Perform Linear issue
 
 Input: a Linear issue identifier (`ENG-123`) or URL. Use the Linear MCP tools
 (`mcp__claude_ai_Linear__*`; load them with ToolSearch "linear" if deferred).
