@@ -22,8 +22,13 @@ Don't wait for reviews before opening the PR. Start all three at once:
 3. **Local Greptile review**: from the checkout, run as a background Bash task
    and pass its ID to `t3_background_wait`:
    ```sh
-   greptile review --agent --branch <default-branch> > "<scratchpad>/greptile-local.txt" 2>&1
+   git fetch origin <base> && greptile review --agent --branch origin/<base> > "<scratchpad>/greptile-local.txt" 2>&1
    ```
+   `<base>` is the branch the PR merges into: the default branch, or the
+   parent branch for a stacked PR. Always pass the freshly fetched
+   `origin/<base>`, never a bare `master`: greptile resolves a bare name to
+   the local branch, which is often days old, and then reviews everyone
+   else's merged commits as if they were part of this PR.
    It reviews the commits between the merge base and `HEAD` as they are when
    it starts, ignores uncommitted edits, and finishes in a few minutes. If
    `greptile` is missing or `greptile whoami` says "Not signed in", skip this
