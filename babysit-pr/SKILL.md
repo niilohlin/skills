@@ -55,7 +55,10 @@ Run every step on each pass, then wait for new CI or review activity and start a
    failure that master already fixed. Don't merge master in just because it
    moved: each merge re-runs CI and Greptile. babysit-merge updates the branch
    once, right before merging.
-2. CI - wait for it to be all green or fix the failing checks.
+2. CI - wait for it to be all green or fix the failing checks. When a check
+   fails, read `gh run view <run-id> --log-failed` before you push anything
+   else, review fixes included: a push on top of an unread red check only
+   re-runs it.
 3. Read everything the Greptile posted since your last pass.
 For each comment from an automated reviewer (coderabbitai, greptile-apps, ...):
 - **Valid** (a real bug, a real risk, or a clear improvement in scope): fix it,
